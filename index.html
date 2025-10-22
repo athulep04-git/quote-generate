@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+  <div class="bg-gray-800 rounded-xl shadow-lg p-8 max-w-md text-center">
+    <h1 class="text-2xl font-bold mb-6">Random Quote Generator</h1>
+    <p id="quote" class="text-lg italic mb-4"></p>
+    <p id="author" class="text-gray-400 mb-6"></p>
+    <button 
+      class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded"
+      onclick="showrandomquote()"
+    >
+      New Quote
+    </button>
+  </div>
+
+  <script>
+    let quotes = [];
+    async function fetchquotes() {
+      try {
+        const res = await fetch('https://dummyjson.com/quotes');
+        const data = await res.json();
+        quotes = data.quotes;
+        showrandomquote();
+      } catch (err) {
+        document.getElementById('quote').innerText = "Failed to load quotes.";
+        console.error(err);
+      }
+    }
+
+    function showrandomquote() {
+      if (!quotes.length) return;
+      const { quote, author } = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('quote').innerText = `"${quote}"`;
+      document.getElementById('author').innerText = `- ${author}`;
+    }
+
+    fetchquotes();
+  </script>
+
+</body>
+</html>
